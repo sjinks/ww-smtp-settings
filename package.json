@@ -7,7 +7,7 @@
   "author": "Volodymyr Kolesnykov <volodymyr@wildwolf.name> (https://wildwolf.name/)",
   "license": "MIT",
   "devDependencies": {
-    "@wwa/rollup-plugin-terser": "^1.0.1",
+    "@rollup/plugin-terser": "^1.1.0",
     "rollup": "^5.0.0"
   },
   "scripts": {
