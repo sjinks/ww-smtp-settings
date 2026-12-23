@@ -50,6 +50,31 @@ class Test_Ajax extends WP_Ajax_UnitTestCase /* NOSONAR */ {
 		self::assertSame( Admin::get_test_body(), trim( $mail->body ) );
 	}
 
+	public function test_wp_ajax_smtp_test_email_preserves_quotes_and_backslashes(): void {
+		$subject           = "Today's SMTP test";
+		$message           = 'Check "SMTP" in C:\logs';
+		$_POST['_wpnonce'] = wp_create_nonce( 'smtp-send_test_email' );
+		$_POST['subject']  = wp_slash( $subject );
+		$_POST['message']  = wp_slash( $message );
+
+		try {
+			$this->_handleAjax( 'smtp_test_email' );
+		} catch ( WPAjaxDieContinueException $e ) {
+			unset( $e );
+		}
+
+		$this->check_response( true );
+		$mailer = tests_retrieve_phpmailer_instance();
+		self::assertInstanceOf( MockPHPMailer::class, $mailer );
+
+		$mail = $mailer->get_sent();
+		self::assertIsObject( $mail );
+		self::assertTrue( property_exists( $mail, 'subject' ) );
+		self::assertTrue( property_exists( $mail, 'body' ) );
+		self::assertSame( $subject, $mail->subject );
+		self::assertSame( $message, trim( $mail->body ) );
+	}
+
 	public function test_wp_ajax_smtp_test_email_bad_nonce(): void {
 		try {
 			$this->_handleAjax( 'smtp_test_email' );

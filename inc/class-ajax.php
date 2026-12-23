@@ -26,9 +26,9 @@ final class Ajax {
 		/** @psalm-suppress RiskyTruthyFalsyComparison */
 		$to = ! empty( $_POST['to'] ) && is_scalar( $_POST['to'] ) ? sanitize_email( (string) $_POST['to'] ) : wp_get_current_user()->user_email;
 		/** @psalm-suppress RiskyTruthyFalsyComparison */
-		$subject = ! empty( $_POST['subject'] ) && is_scalar( $_POST['subject'] ) ? sanitize_text_field( (string) $_POST['subject'] ) : Admin::get_test_subject();
+		$subject = ! empty( $_POST['subject'] ) && is_scalar( $_POST['subject'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['subject'] ) ) : Admin::get_test_subject();
 		/** @psalm-suppress RiskyTruthyFalsyComparison */
-		$message = ! empty( $_POST['message'] ) && is_scalar( $_POST['message'] ) ? sanitize_textarea_field( (string) $_POST['message'] ) : Admin::get_test_body();
+		$message = ! empty( $_POST['message'] ) && is_scalar( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( (string) $_POST['message'] ) ) : Admin::get_test_body();
 
 		if ( wp_mail( $to, $subject, $message ) ) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.wp_mail_wp_mail
 			wp_send_json_success( __( 'Message has been sent.', 'ww-smtp' ) );
